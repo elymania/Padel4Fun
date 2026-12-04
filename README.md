@@ -1,8 +1,19 @@
-# 🎾 Padel4Fun
+# 🎾 Padel4Fun — v3
 
 Organizza le partite di padel con gli amici, senza registrazione e direttamente da smartphone o PC.
 
 **[Apri Padel4Fun](https://elymania.github.io/Padel4Fun/)**
+
+## Aggiornamento dalla versione 2
+
+1. Conserva una copia dei file pubblicati, in particolare `index.html` e `config.js`. Esporta le partite da Supabase prima di aggiornare.
+2. Nel [SQL Editor di Supabase](https://supabase.com/dashboard/project/judmuzydnjlccufgmjli/sql/new), esegui l'intero `upgrade_v3.sql` e verifica che termini senza errori. Non caricare questo script sul repository pubblico. Aggiunge soltanto `is_tournament` (default `false`) e due RPC protette; non cambia la password o i circoli.
+3. Su [GitHub](https://github.com/elymania/Padel4Fun), sostituisci `index.html` nella radice di `main`. **Mantieni il tuo `config.js` in produzione**, se già funziona: il file incluso nel pacchetto è una copia della configurazione v2 originale, utile solo come backup.
+4. Se vuoi aggiornare anche il manuale, carica `README.md` e la cartella `docs/` mantenendo i percorsi.
+5. Controlla [Actions](https://github.com/elymania/Padel4Fun/actions) e, dopo il deploy, ricarica con Ctrl+F5.
+6. Verifica una partita esistente, la selezione del giocatore, i 30 giorni del calendario, lo sblocco, la creazione di un torneo e l'attivazione/disattivazione del flag. Apri una seconda scheda in incognito: deve vedere la coppa ma non poterla modificare senza password.
+
+La pagina v2 resta compatibile con il database aggiornato. In caso di problemi puoi ripubblicare il precedente `index.html` senza rimuovere la nuova colonna. Non rieseguire `setup.sql` o `upgrade_v2.sql`. La migrazione v3 è ripetibile e non reimposta i flag già salvati.
 
 ## Guida utente
 
@@ -20,6 +31,8 @@ Sei automaticamente il primo dei quattro giocatori. Gli amici possono occupare g
 
 ![Schermata di creazione di una partita](docs/01-creazione.png)
 
+Se la partita è un torneo, seleziona **Torneo** accanto al circolo prima di crearla. Puoi cambiare il flag anche in seguito direttamente nella scheda della partita: la coppa dorata a sinistra del nome del circolo appare o scompare dopo il salvataggio. Solo chi ha sbloccato le modifiche può farlo. Il flag è della singola partita, non del circolo.
+
 ### 3. Iscriviti, modifica o cancella il tuo nome
 
 - **Iscriviti:** scegli un posto libero con **+ Iscriviti**, digita il tuo nome e premi **Salva**.
@@ -34,11 +47,19 @@ Una partita al completo resta visibile; quando l'ultimo giocatore si cancella, l
 
 > L'app organizza i giocatori: la prenotazione effettiva del campo va effettuata presso il circolo. Chi conosce la password condivisa può modificare anche gli altri nomi: usala responsabilmente.
 
+### 4. Consulta le presenze
+
+Scegli un nome dal menu **Presenze – Dashboard**. L'elenco comprende i nomi distinti delle partite di oggi e future, anche oltre i primi 30 giorni. I nomi sono confrontati esattamente come registrati (maiuscole comprese). Ogni giorno in cui il giocatore è iscritto ad almeno una partita è verde; più partite nello stesso giorno contano una volta sola. La vista iniziale comprende oggi e i 29 giorni successivi. Le frecce cambiano periodo di 30 giorni, senza mostrare giorni precedenti a oggi. Su smartphone scorri orizzontalmente il calendario. I weekend e le festività nazionali italiane sono evidenziati in grigio; il verde ha precedenza. Non sono incluse festività patronali locali. Passando il mouse su una casella verde puoi leggere orari e circoli. Le iscrizioni non certificano la presenza effettiva al campo.
+
+![Calendario presenze con dati dimostrativi](docs/03-presenze.png)
+
+Il calendario è accessibile anche in sola lettura e si aggiorna con le partite. Non richiede una nuova tabella o una query separata. Non include lo storico, che la policy originale del database non rende leggibile agli utenti anonimi.
+
 ---
 
 ## Guida amministratore
 
-Queste istruzioni riguardano il database **Padel4Fun v2** già installato. Non è necessario ricreare il database o rieseguire `setup.sql` o `upgrade_v2.sql`.
+Queste istruzioni riguardano il database **Padel4Fun v3** aggiornato dalla v2. Le query amministrative v2 per circoli e password restano valide: la creazione v3 richiama la funzione v2 originale. Non è necessario ricreare il database o rieseguire `setup.sql` o `upgrade_v2.sql`.
 
 Apri il [SQL Editor di Supabase](https://supabase.com/dashboard/project/judmuzydnjlccufgmjli/sql/new). Esegui le query solo nel progetto corretto, con il ruolo amministrativo. Prima di modificare i circoli, esporta `public.matches` in CSV dal Table Editor e conserva una copia di `config.js`.
 
@@ -173,3 +194,18 @@ La modifica è immediata: la vecchia password non autorizza più le scritture, a
 - Non rieseguire la migrazione v2 per cambiare password: ripristinerebbe quella iniziale. Non rieseguire la v1: ripristinerebbe API di scrittura non protette.
 - La password condivisa non identifica i singoli utenti e non ha un limite dedicato ai tentativi. I nomi e le partite sono visibili pubblicamente.
 - Per verificare la pubblicazione: [GitHub Actions](https://github.com/elymania/Padel4Fun/actions) · [Settings → Pages](https://github.com/elymania/Padel4Fun/settings/pages).
+
+### E. Consultare i tornei
+
+```sql
+select id, location, match_date, match_time, player_1, player_2, player_3, player_4
+from public.matches
+where is_tournament
+order by match_date, match_time;
+```
+
+Il flag non è legato al circolo e non cambia i posti disponibili. Tutte le scritture via web continuano a richiedere la password.
+
+### Collaudo della v3
+
+Verificati in Chromium con un backend simulato: intervallo di 30 giorni, tre presenze nell'esempio, deduplicazione delle giornate, navigazione, scorrimento su mobile, esclusione delle partite passate, modalità sola lettura, password errata/corretta, creazione torneo, flag on/off, iscrizione/modifica/cancellazione, aggiornamento Realtime simulato e rifiuto della scrittura. Sintassi JavaScript verificata. La migrazione PostgreSQL e la sincronizzazione con Supabase reale devono essere collaudate dopo l'installazione; non è stata modificata la produzione.
