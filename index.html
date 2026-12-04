@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0759b5">
+<title>Padel4Fun</title>
+<style>
+:root{color-scheme:light;--blue:#0759b5;--green:#24965c;--ink:#17202a;--muted:#586779;--line:#dce4ec;--soft:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78b3f4;outline-offset:3px}header{background:var(--blue);color:white;padding:25px 20px 28px}.wrap{max-width:740px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.brand svg{width:44px;height:44px;flex-shrink:0}h1{font-size:clamp(28px,6vw,36px);letter-spacing:-1.3px;line-height:1;margin:0;font-weight:800}.tagline{margin:8px 0 0 56px;font-size:14px;color:#e8f2ff}main{padding:25px 16px 36px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}h2{font-size:21px;letter-spacing:-.4px;margin:0}p{margin:0}.count,.subtle{font-size:13px;color:var(--muted)}.btn{border:1px solid transparent;border-radius:10px;min-height:44px;padding:10px 15px;font-weight:650;line-height:1.2}.primary{background:var(--blue);color:white}.primary:hover:not(:disabled){background:#064a98}.secondary{background:white;border-color:#cdd7e1;color:var(--ink)}.danger{color:#a62323;border-color:#e8b9b9;background:#fff}.toolbar .btn{white-space:nowrap}#status{font-size:13px;color:var(--muted);margin:0 0 12px;min-height:18px}#status.error{color:#9e2525}.notice{padding:12px 14px;background:#fff4ed;color:#853600;border:1px solid #f0c6a9;border-radius:10px;margin-bottom:14px;overflow-wrap:anywhere}.notice[hidden]{display:none}.matches{display:grid;gap:14px}.match{border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff;box-shadow:0 2px 6px #142b4510}.match-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.location{font-size:19px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}.location::before{content:'●';color:var(--blue);font-size:12px;margin-right:8px}.date{margin-top:5px;font-size:14px;color:var(--muted)}.date strong{color:var(--ink)}.occupancy{font-size:12px;font-weight:700;white-space:nowrap;padding:5px 8px;border-radius:20px;background:#e9f2fe;color:#12477e}.occupancy.full{background:#e5f5ec;color:#176237}.track{height:5px;border-radius:10px;background:#e4eaf0;margin:13px 0 14px;overflow:hidden}.track span{height:100%;display:block;background:var(--green);border-radius:10px}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.slot{min-width:0;min-height:65px;display:flex;text-align:left;align-items:center;gap:9px;border-radius:10px;padding:10px;border:1px solid #c6dcf5;background:#edf5ff;color:#164274}.slot.free{background:#f3faf5;border-color:#badcc7;color:#17683a}.slot:hover:not(:disabled){filter:brightness(.97)}.slot svg{width:20px;height:20px;flex-shrink:0}.slot-copy{min-width:0;flex:1}.slot-name{display:block;font-weight:700;overflow-wrap:anywhere}.slot small{display:block;font-size:12px;color:#536578}.slot.free small{color:#527260}.edit-mark{font-size:17px;flex-shrink:0}.match-foot{font-size:13px;margin-top:12px;color:var(--muted)}.match-foot.full{color:#17683a;font-weight:650}.empty{padding:36px 20px;border:1px dashed #cbd6e2;border-radius:14px;text-align:center;background:var(--soft)}.empty strong{display:block;margin-bottom:5px}.empty span{color:var(--muted);font-size:14px}footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}dialog{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 16px 70px #0004;color:var(--ink)}dialog::backdrop{background:#122b4a75}dialog h2{margin-bottom:18px}form label{display:block;font-weight:650;font-size:14px;margin:0 0 6px}form input,form select{width:100%;min-width:0;border:1px solid #c7d1dd;background:white;color:var(--ink);border-radius:9px;padding:11px;min-height:46px}.field{margin-bottom:15px}.fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.actions .primary{flex:1}.form-error{font-size:14px;color:#9e2525;overflow-wrap:anywhere}.form-error:empty{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:370px){.toolbar{align-items:flex-start;flex-direction:column}.toolbar .btn{width:100%}.slot{padding:8px;gap:5px}.match{padding:13px}.fields{grid-template-columns:1fr}}@media(min-width:650px){header{padding:31px 24px}main{padding:30px 24px}.match{padding:20px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="./config.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(35 24 24)" fill="none" stroke="white" stroke-width="2.5"><rect x="11" y="3" width="26" height="30" rx="12"/><rect x="21" y="32" width="6" height="13" rx="2" fill="white"/><path stroke-linecap="round" stroke-width="3" d="M17 12h.1m7 0h.1m7 0h.1M17 19h.1m7 0h.1m7 0h.1M17 26h.1m7 0h.1m7 0h.1"/></g><circle cx="40" cy="36" r="5" fill="#b9ed69"/></svg><h1>Padel4Fun</h1></div><p class="tagline">Organizza. Prenota. Gioca.</p></div></header>
+<main class="wrap">
+  <div class="toolbar"><div><h2>Prossime partite</h2><p id="count" class="count">Caricamento…</p></div><button id="add" class="btn primary" disabled>+ Aggiungi partita</button></div>
+  <p id="status" role="status" aria-live="polite">Connessione…</p>
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <section id="matches" class="matches" aria-label="Partite in programma" aria-busy="true"></section>
+  <footer>Padel4Fun · Gioca con i tuoi amici</footer>
+</main>
+<dialog id="create-dialog" aria-labelledby="create-title"><form id="create-form"><h2 id="create-title">Nuova partita</h2>
+<div class="field"><label for="location">Luogo</label><select id="location" required></select></div>
+<div class="fields"><div class="field"><label for="day">Giorno</label><input id="day" type="date" required></div><div class="field"><label for="time">Orario</label><select id="time" required></select></div></div>
+<div class="field"><label for="creator">Il tuo nome</label><input id="creator" maxlength="30" required autocomplete="off" placeholder="Inserisci il tuo nome"></div>
+<p id="create-error" class="form-error" role="alert"></p><div class="actions"><button type="button" class="btn secondary" data-close>Annulla</button><button type="submit" class="btn primary">Crea partita</button></div></form></dialog>
+<dialog id="player-dialog" aria-labelledby="player-title"><form id="player-form"><h2 id="player-title">Iscriviti</h2><div class="field"><label for="player-name">Nome</label><input id="player-name" maxlength="30" required autocomplete="off" placeholder="Inserisci il tuo nome"></div><p id="player-error" class="form-error" role="alert"></p><div class="actions"><button type="button" class="btn secondary" data-close>Annulla</button><button type="button" id="remove" class="btn danger" hidden>Elimina</button><button type="submit" class="btn primary">Salva</button></div></form></dialog>
+<script>
+'use strict';
+window.addEventListener('DOMContentLoaded', () => {
+const $ = id => document.getElementById(id);
+const cfg = window.PADEL_CONFIG;
+const cols = ['player_1','player_2','player_3','player_4'];
+const fields = ['id','location','match_date','match_time',...cols,'created_at','updated_at'].join(',');
+const dayFmt = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
+const displayFmt = new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function today(){const p=Object.fromEntries(dayFmt.formatToParts(new Date()).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function personIcon(free){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');const p=document.createElementNS(ns,'path');p.setAttribute('d',free?'M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m16-12v6m-3-3h6':'M20 21v-2a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v2');const c=document.createElementNS(ns,'circle');c.setAttribute('cx',free?'9':'12');c.setAttribute('cy','7');c.setAttribute('r','4');s.append(p,c);return s;}
+let db, rows=[], loaded=false, connected=false, realtime=false, busy=false, loading=false, again=false, selection=null, channel=null, refreshTimer=null, channelStart=0, refreshFailed=false;
+const setNotice=t=>{$('notice').textContent=t||'';$('notice').hidden=!t;};
+function status(t,error=false){$('status').textContent=t;$('status').classList.toggle('error',error);}
+function controls(){ $('add').disabled=!connected||busy; for(const b of $('matches').querySelectorAll('button'))b.disabled=!connected||busy; }
+function render(){
+ const current=rows.filter(m=>m.match_date>=today());
+ $('matches').replaceChildren();$('matches').setAttribute('aria-busy',String(!loaded));
+ $('count').textContent=loaded?`${current.length} ${current.length===1?'partita in programma':'partite in programma'}`:'Partite non ancora caricate';
+ if(loaded&&!current.length){const empty=el('div','empty');empty.append(el('strong','', 'Nessuna partita in programma'),el('span','','Crea una partita e invita i tuoi amici.'));$('matches').append(empty);}
+ for(const m of current){
+  const n=cols.filter(c=>m[c]!=null).length,full=n===4;
+  const card=el('article','match');const head=el('div','match-head');const details=el('div');details.append(el('div','location',m.location));
+  const date=el('div','date');date.append(document.createTextNode(displayFmt.format(new Date(m.match_date+'T12:00:00Z'))+' · '),el('strong','',m.match_time.slice(0,5)));details.append(date);head.append(details,el('span','occupancy'+(full?' full':''),`${n}/4 giocatori`));card.append(head);
+  const track=el('div','track');track.setAttribute('aria-hidden','true');const progress=el('span');progress.style.width=`${n*25}%`;track.append(progress);card.append(track);
+  const slots=el('div','slots');cols.forEach((c,i)=>{const free=m[c]==null;const b=el('button','slot'+(free?' free':''));b.type='button';b.setAttribute('aria-label',free?`Iscriviti, posto ${i+1}, ${m.location}`:`Modifica ${m[c]}, posto ${i+1}, ${m.location}`);b.append(personIcon(free));const copy=el('span','slot-copy');copy.append(el('span','slot-name',free?'+ Iscriviti':m[c]),el('small','',free?'Posto libero':`Giocatore ${i+1}`));b.append(copy);if(!free)b.append(el('span','edit-mark','✎'));b.addEventListener('click',()=>openPlayer(m,i));slots.append(b);});card.append(slots,el('p','match-foot'+(full?' full':''),full?'Partita al completo':`${4-n} ${n===3?'posto disponibile':'posti disponibili'}`));$('matches').append(card);
+ }controls();
+}
+function describeError(e){if(!e)return 'Errore imprevisto.';if(e.code==='P0001'||e.code==='22023')return e.message;if(e.code==='23514')return 'Dati non validi: verifica luogo, orario e nome.';if(e.code==='42501'||e.code==='PGRST202'||e.code==='PGRST205')return 'Database non configurato correttamente. Verifica setup.sql e i permessi.';return 'Connessione o servizio non disponibile. Riprova dopo aver aggiornato le partite.';}
+async function refresh(){
+ if(!db)return;if(loading){again=true;return;}loading=true;
+ try{let result=[];const pageSize=500;for(let start=0;;start+=pageSize){const {data,error}=await db.from('matches').select(fields).gte('match_date',today()).order('match_date').order('match_time').order('id').range(start,start+pageSize-1);if(error)throw error;result.push(...data);if(data.length<pageSize)break;}
+ rows=result;loaded=true;connected=true;refreshFailed=false;setNotice('');status(realtime?'Sincronizzazione in tempo reale':'Aggiornamento automatico ogni 30 secondi');render();
+ }catch(e){connected=false;refreshFailed=true;status('Connessione non disponibile',true);setNotice(describeError(e));render();}
+ finally{loading=false;if(again){again=false;void refresh();}}
+}
+function queueRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>void refresh(),180);}
+function subscribe(){if(!db)return;const old=channel;if(old)void db.removeChannel(old);realtime=false;channelStart=Date.now();const ch=db.channel('padel-matches-'+channelStart);channel=ch;ch.on('postgres_changes',{event:'*',schema:'public',table:'matches'},queueRefresh).subscribe(s=>{if(channel!==ch)return;realtime=s==='SUBSCRIBED';if(connected)status(realtime?'Sincronizzazione in tempo reale':'Aggiornamento automatico ogni 30 secondi');if(realtime)queueRefresh();});}
+function option(select,value){const o=el('option','',value);o.value=value;select.append(o);}
+function openPlayer(m,i){if(!connected||busy)return;selection={id:m.id,slot:i+1,expected:m[cols[i]],version:m.updated_at};$('player-title').textContent=selection.expected==null?'Iscriviti':'Modifica giocatore';$('player-name').value=selection.expected??'';$('remove').hidden=selection.expected==null;$('player-error').textContent='';$('player-dialog').showModal();$('player-name').focus();}
+function validName(value){const n=value.trim();if(!n||Array.from(n).length>30||/[\u0000-\u001f\u007f]/.test(n))throw new Error('Inserisci un nome valido (1-30 caratteri).');return n;}
+function setBusy(form,on){busy=on;for(const x of form.querySelectorAll('button,input,select'))x.disabled=on;controls();}
+async function mutate(form,dialog,errorId,fn,args){if(busy)return;setBusy(form,true);$(errorId).textContent='';try{const {error}=await db.rpc(fn,args);if(error)throw error;dialog.close();await refresh();}catch(e){$(errorId).textContent=describeError(e);await refresh();}finally{setBusy(form,false);}}
+for(const d of document.querySelectorAll('dialog')){d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});for(const b of d.querySelectorAll('[data-close]'))b.addEventListener('click',()=>{if(!busy)d.close();});}
+$('add').addEventListener('click',()=>{if(!connected||busy)return;$('create-form').reset();$('day').min=today();$('day').value=today();$('time').value='18:00';$('create-error').textContent='';$('create-dialog').showModal();});
+$('create-form').addEventListener('submit',e=>{e.preventDefault();try{const day=$('day').value;if(day<today())throw new Error('Scegli una data non precedente a oggi.');void mutate($('create-form'),$('create-dialog'),'create-error','padel_create_match',{p_location:$('location').value,p_date:day,p_time:$('time').value,p_name:validName($('creator').value)});}catch(err){$('create-error').textContent=err.message;}});
+$('player-form').addEventListener('submit',e=>{e.preventDefault();if(!selection)return;try{const {id,slot,expected,version}=selection;const args={p_id:id,p_slot:slot,p_name:validName($('player-name').value)};if(expected!=null){args.p_expected=expected;args.p_version=version;}void mutate($('player-form'),$('player-dialog'),'player-error',expected==null?'padel_join':'padel_edit',args);}catch(err){$('player-error').textContent=err.message;}});
+$('remove').addEventListener('click',()=>{if(!selection||selection.expected==null||busy)return;if(!window.confirm(`Eliminare ${selection.expected} dalla partita?`))return;void mutate($('player-form'),$('player-dialog'),'player-error','padel_remove',{p_id:selection.id,p_slot:selection.slot,p_expected:selection.expected,p_version:selection.version});});
+if(!cfg||!cfg.supabaseUrl||!cfg.supabaseKey||cfg.supabaseUrl.includes('INSERISCI')||!cfg.supabaseKey.startsWith('sb_publishable_')||!Array.isArray(cfg.locations)||!cfg.locations.length){status('Configurazione necessaria',true);setNotice('Completa config.js con il Project URL e la Publishable Key di Supabase (sb_publishable_…). Leggi README.md.');render();return;}
+if(!window.supabase?.createClient){status('Libreria non disponibile',true);setNotice('Impossibile caricare Supabase. Controlla la rete e ricarica la pagina.');render();return;}
+try{db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});}catch(e){status('Configurazione non valida',true);setNotice('Controlla Project URL e Publishable Key in config.js.');render();return;}
+cfg.locations.forEach(x=>option($('location'),x));for(let i=0;i<23;i++)option($('time'),`${String(9+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
+void refresh();subscribe();
+setInterval(()=>{if(!document.hidden){void refresh();if(!realtime||Date.now()-channelStart>23*3600000)subscribe();}},30000);
+// La data di Roma viene ricontrollata anche in assenza di eventi DB.
+let lastDay=today();setInterval(()=>{const d=today();if(d!==lastDay){lastDay=d;$('day').min=d;render();void refresh();}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();void refresh();if(!realtime||Date.now()-channelStart>23*3600000)subscribe();}});
+window.addEventListener('online',()=>{void refresh();subscribe();});window.addEventListener('offline',()=>{connected=false;status('Sei offline',true);setNotice('Riconnettiti a Internet per modificare le partite.');controls();});
+});
+</script>
+</body>
+</html>
