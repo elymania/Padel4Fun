@@ -1,73 +1,175 @@
-# Padel4Fun v2 — aggiornamento del sito esistente
+# 🎾 Padel4Fun
 
-Questa versione aggiunge una password condivisa per le modifiche, senza account, e mantiene il sito pubblico in sola lettura. Non è una nuova installazione: usa il database `matches` e le funzioni della prima versione già installate. Non eseguire il vecchio `setup.sql` dopo questa migrazione, perché riabiliterebbe le RPC senza password.
+Organizza le partite di padel con gli amici, senza registrazione e direttamente da smartphone o PC.
 
-## File
+**[Apri Padel4Fun](https://elymania.github.io/Padel4Fun/)**
 
-| File | Destinazione |
-|---|---|
-| `upgrade_v2.sql` | Solo Supabase SQL Editor (non caricare su GitHub) |
-| `index.html` | Sostituisci nella radice di GitHub |
-| `config.js` | Sostituisci nella radice di GitHub |
-| `README.md` | Istruzioni locali, facoltativo su GitHub |
+## Guida utente
 
-Il progetto URL, la chiave pubblicabile e i sette circoli sono già configurati. Non serve inserire ulteriori credenziali nel frontend. La password concordata in chat è già impostata nel SQL sotto forma di hash bcrypt con sale e non compare in chiaro in nessun file del pacchetto.
+### 1. Sblocca le modifiche
 
-## Installazione su produzione
+Tutti possono consultare le partite. Per partecipare, premi **Sblocca modifiche**, inserisci la password ricevuta dal gruppo e premi **Sblocca**. La scritta verde **Modifiche abilitate** conferma l'accesso. Non serve un account.
 
-1. Estrai lo ZIP. Conserva una copia dei file `index.html`, `config.js` e dell'eventuale `setup.sql` originari. Facoltativamente esporta le partite da Supabase Table Editor (`public.matches`) in CSV prima dell'aggiornamento. Non cancellare il progetto o la tabella.
-2. Apri https://supabase.com/dashboard/project/judmuzydnjlccufgmjli/sql/new e seleziona il progetto esistente. Incolla **tutto** `upgrade_v2.sql` nel SQL Editor e premi Run. Attendi l'esito positivo (normalmente `Success. No rows returned`). Lo script è transazionale e non elimina né modifica i record delle partite. Può bloccare brevemente le richieste concorrenti durante l'aggiornamento. Se appare un errore, non procedere con GitHub; copia il testo dell'errore, senza credenziali. Il rollback della transazione evita una migrazione parziale. Se l'editor conserva la transazione fallita, esegui `ROLLBACK;` prima di riprovare.
-3. Apri https://github.com/elymania/Padel4Fun, ramo pubblicato (normalmente `main`), e scegli Add file → Upload files. Carica insieme soltanto `index.html` e `config.js` dalla v2, sovrascrivendo quelli esistenti, e conferma con Commit changes. Non caricare `upgrade_v2.sql`, lo ZIP o altri file contenenti configurazioni private. Se avevi pubblicato il vecchio `setup.sql`, rimuovilo per evitare di rieseguirlo per errore.
-4. Controlla la pubblicazione nella scheda Actions di GitHub (o Settings → Pages). Una volta completata, apri https://elymania.github.io/Padel4Fun/ e premi Ctrl+F5 oppure apri una finestra anonima. Non occorre riattivare Pages, cambiare URL, né creare un altro database.
+### 2. Crea una partita
 
-Tra il completamento del punto 2 e la pubblicazione del punto 3 la vecchia pagina può ancora leggere, ma non può più scrivere. Questa breve incompatibilità è intenzionale: non lasciare mai attive le vecchie RPC non protette. Comunica agli amici di ricaricare la pagina dopo l'aggiornamento.
+1. Premi **+ Aggiungi partita**.
+2. Scegli il circolo, il giorno e l'orario (09:00–20:00, ogni 30 minuti).
+3. Inserisci il tuo nome e premi **Crea partita**.
 
-## Uso
+Sei automaticamente il primo dei quattro giocatori. Gli amici possono occupare gli altri tre posti.
 
-- Tutti possono visualizzare partite odierne e future e i nomi iscritti. I comandi di modifica sono disattivati.
-- Premi **Sblocca modifiche**, inserisci la password del gruppo e conferma. La password corretta viene verificata sul server.
-- A questo punto puoi creare partite, iscriverti, modificare e rimuovere giocatori. La password viene inviata con ogni RPC di scrittura via HTTPS e ricontrollata dal database prima di ogni modifica.
-- Premi **Blocca modifiche** per tornare alla modalità lettura. Una ricarica o una nuova scheda richiedono nuovamente la password. Per scelta, non viene salvata in cookie, localStorage o sessionStorage: rimane in memoria finché la scheda resta aperta.
-- La selezione dei circoli, i quattro posti, gli orari, Realtime, il polling e la gestione delle date rimangono invariati. Le partite già esistenti con eventuali vecchi circoli restano consultabili e modificabili; le nuove partite sono limitate ai sette circoli richiesti.
+![Schermata di creazione di una partita](docs/01-creazione.png)
 
-## Verifica in produzione (a cura dell'amministratore)
+### 3. Iscriviti, modifica o cancella il tuo nome
 
-Apri due browser o una finestra normale e una privata. Verifica che il visitatore non sbloccato veda le partite ma non possa modificarle; prova una password sbagliata, poi quella giusta. Crea una partita di prova, iscriviti, modifica un nome, rimuovi i giocatori uno alla volta (l'ultima rimozione deve eliminare la partita). Controlla la sincronizzazione nella seconda finestra. Ricarica e verifica che la pagina torni in sola lettura. Non usare partite vere per i test di rimozione.
+- **Iscriviti:** scegli un posto libero con **+ Iscriviti**, digita il tuo nome e premi **Salva**.
+- **Modifica:** premi sul tuo nome, correggilo e premi **Salva**.
+- **Cancella:** premi sul tuo nome, scegli **Elimina** e conferma. Il posto torna disponibile.
 
-Verifica aggiuntiva in SQL Editor (sola lettura):
+![Schermata di modifica o cancellazione del giocatore](docs/02-giocatore.png)
+
+*Screenshot dell'interfaccia v2 con dati dimostrativi, non partite reali.*
+
+Una partita al completo resta visibile; quando l'ultimo giocatore si cancella, la partita sparisce. Le partite dei giorni precedenti non vengono più mostrate. L'elenco si aggiorna automaticamente. Per tornare in sola lettura premi **Blocca modifiche**; anche ricaricare la pagina richiede nuovamente la password.
+
+> L'app organizza i giocatori: la prenotazione effettiva del campo va effettuata presso il circolo. Chi conosce la password condivisa può modificare anche gli altri nomi: usala responsabilmente.
+
+---
+
+## Guida amministratore
+
+Queste istruzioni riguardano il database **Padel4Fun v2** già installato. Non è necessario ricreare il database o rieseguire `setup.sql` o `upgrade_v2.sql`.
+
+Apri il [SQL Editor di Supabase](https://supabase.com/dashboard/project/judmuzydnjlccufgmjli/sql/new). Esegui le query solo nel progetto corretto, con il ruolo amministrativo. Prima di modificare i circoli, esporta `public.matches` in CSV dal Table Editor e conserva una copia di `config.js`.
+
+### A. Consultare i circoli e le partite
+
+I circoli autorizzati sono definiti nella funzione RPC `padel_create_match` e nel vincolo `matches_location`; non esiste una tabella separata dei circoli.
 
 ```sql
-select p.proname, pg_get_function_identity_arguments(p.oid) as arguments,
-       has_function_privilege('anon',p.oid,'EXECUTE') as anon_execute
-from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-where n.nspname='public' and p.proname in
- ('padel_unlock','padel_create_match','padel_join','padel_edit','padel_remove','padel_mutate_slot')
-order by p.proname;
+-- Vincolo attuale (include anche eventuali circoli storici)
+select pg_get_constraintdef(oid)
+from pg_constraint
+where conrelid = 'public.matches'::regclass
+  and conname = 'matches_location';
+
+-- Funzione di creazione con la lista dei circoli autorizzati
+select pg_get_functiondef(
+  'public.padel_create_match(text,date,time,text,text)'::regprocedure
+);
+
+-- Partite registrate per circolo
+select location, count(*) as partite
+from public.matches
+group by location
+order by location;
 ```
 
-Devono apparire 6 righe: `padel_unlock` e quattro RPC di scrittura tutte con `p_password text` e `anon_execute = true`, più `padel_mutate_slot` con `anon_execute = false`. Non devono apparire versioni delle quattro RPC di scrittura senza password. La tabella privata delle credenziali e il suo schema non sono accessibili a `anon` o `authenticated`; non aggiungere `padel_private` agli schemi esposti dalla Data API.
+### B. Aggiungere un circolo o rinominarlo
 
-## Sicurezza e limiti
+Usa la query seguente per entrambe le operazioni. Modifica **solo** la lista `v_clubs` e, in caso di rinomina, i due parametri `v_old` e `v_new` all'inizio.
 
-La chiave pubblicabile è intenzionalmente pubblica. Il controllo della password è in PostgreSQL, non nel browser. Le precedenti firme RPC sono rimosse e le scritture dirette sulla tabella sono revocate. Il digest bcrypt risiede in uno schema privato. Il controllo non identifica i singoli utenti: chi conosce la password può modificare anche altri giocatori. I nomi e le date delle partite rimangono pubblici come richiesto. Non condividere dati personali non necessari.
+- **Aggiunta:** inserisci il nuovo circolo in `v_clubs` (mantenendo tutti quelli attivi), lascia `v_old` e `v_new` a `null`.
+- **Rinomina:** sostituisci il vecchio nome nella lista con il nuovo, poi imposta `v_old` e `v_new`. La query aggiorna anche tutte le partite esistenti con quel nome, comprese quelle passate. Se vuoi mantenere lo storico con il nome originale, lascia entrambi a `null`.
 
-La password concordata è semplice; non esiste un limite dedicato ai tentativi di password, quindi questa è una protezione per un piccolo gruppo di amici e non un sistema resistente a tentativi intenzionali di indovinare la password. Se necessario, scegli una password più lunga e imprevedibile. La chiave condivisa viaggia via HTTPS al backend per ogni modifica: non usare la pagina su HTTP o un sito diverso da quello previsto.
+```sql
+begin;
+lock table public.matches in access exclusive mode;
 
-Per cambiare la password in futuro, puoi aggiornare il digest direttamente nel SQL Editor. Sostituisci `NUOVA_PASSWORD_LUNGA` con una password da 1 a 72 byte; l'editor può conservare lo storico della query. Se pgcrypto è nello schema standard `extensions`:
+do $admin$
+declare
+  v_clubs text[] := array[
+    'Papillo Club', 'Padel Park', 'Enjoy Padel', 'Padel CAT',
+    'Globo Padel', 'Special Sporting Village', 'YMCA'
+    -- Per aggiungere: , 'Nuovo Circolo'
+  ];
+  v_old text := null; -- es. 'Padel CAT'
+  v_new text := null; -- es. 'Padel Cat Roma'
+  v_active text;
+  v_allowed text;
+  v_definition text;
+  v_updated text;
+begin
+  if cardinality(v_clubs) = 0 or exists (
+    select 1 from unnest(v_clubs) as x(name)
+    where name is null or btrim(name) = '' or name <> btrim(name)
+  ) then
+    raise exception 'Lista circoli non valida';
+  end if;
+  if (v_old is null) <> (v_new is null) then
+    raise exception 'Indicare entrambi i nomi oppure entrambi NULL';
+  end if;
+  if v_new is not null and not (v_new = any(v_clubs)) then
+    raise exception 'Il nuovo nome deve essere nella lista dei circoli';
+  end if;
+
+  select string_agg(quote_literal(name), ', ' order by name)
+    into v_active from (select distinct unnest(v_clubs) as name) s;
+
+  -- Aggiorna solo la lista nella RPC v2, preservando il controllo password.
+  select pg_get_functiondef(
+    'public.padel_create_match(text,date,time,text,text)'::regprocedure
+  ) into v_definition;
+  if v_definition !~ 'p_location not in \([^)]*\)' then
+    raise exception 'Funzione diversa dalla v2 prevista: nessuna modifica';
+  end if;
+  v_updated := regexp_replace(v_definition,
+    'p_location not in \([^)]*\)',
+    'p_location not in (' || replace(v_active, chr(92), chr(92)||chr(92)) || ')');
+  execute v_updated;
+
+  alter table public.matches drop constraint matches_location;
+  if v_old is not null then
+    update public.matches set location = v_new,
+      updated_at = clock_timestamp() where location = v_old;
+  end if;
+
+  -- Mantiene validi anche i circoli delle partite storiche.
+  select string_agg(quote_literal(name), ', ' order by name)
+    into v_allowed from (
+      select unnest(v_clubs) as name
+      union select location from public.matches
+    ) s;
+  execute format('alter table public.matches add constraint matches_location check (location in (%s))', v_allowed);
+end;
+$admin$;
+
+notify pgrst, 'reload schema';
+commit;
+```
+
+Esegui il blocco intero. Se compare un errore, non aggiornare GitHub; esegui `rollback;` se necessario e verifica la causa. Il blocco è pensato per la funzione v2 originale; se è stata modificata in modo incompatibile, non adattarlo alla cieca.
+
+**Aggiorna anche il menu del sito:** apri [config.js su GitHub](https://github.com/elymania/Padel4Fun/blob/main/config.js), premi la matita e aggiorna soltanto l'array `locations` con la stessa lista di circoli attivi usata nella query. Non cambiare URL o chiave pubblicabile. Salva con **Commit changes**. Dopo il deployment ricarica la pagina con Ctrl+F5 e verifica creando una partita di prova. Il solo aggiornamento SQL non modifica il menu del sito.
+
+### C. Cambiare la password di sblocco (Edit Mode)
+
+Nel SQL Editor verifica lo schema dell'estensione `pgcrypto`:
+
+```sql
+select n.nspname
+from pg_extension e join pg_namespace n on n.oid = e.extnamespace
+where e.extname = 'pgcrypto';
+```
+
+Se il risultato è `extensions` (configurazione standard), esegui:
 
 ```sql
 update padel_private.settings
-set password_hash = extensions.crypt('NUOVA_PASSWORD_LUNGA', extensions.gen_salt('bf',10))
-where singleton;
+set password_hash = extensions.crypt(
+  'NUOVA_PASSWORD_LUNGA', extensions.gen_salt('bf', 10)
+)
+where singleton = true;
 ```
 
-Non pubblicare questa query su GitHub. Se l'estensione è in uno schema diverso, individua lo schema da `select n.nspname from pg_extension e join pg_namespace n on n.oid=e.extnamespace where e.extname='pgcrypto';` e sostituisci `extensions` di conseguenza. La vecchia password smette di funzionare alla successiva operazione di scrittura, anche nelle schede già sbloccate. Rieseguire `upgrade_v2.sql` reimposta la password iniziale concordata: non farlo dopo averla cambiata.
+Sostituisci il segnaposto **solo nel SQL Editor** con la nuova password (da 1 a 72 byte, preferibilmente lunga e imprevedibile). Se lo schema restituito è diverso, sostituisci entrambe le occorrenze di `extensions` con quello corretto. Se la password contiene un apostrofo, scrivilo doppio nel literal SQL. L'editor potrebbe conservare lo storico della query: proteggi l'accesso amministrativo.
 
-## Test svolti prima della consegna
+La modifica è immediata: la vecchia password non autorizza più le scritture, anche nelle schede già sbloccate. Comunica la nuova password privatamente agli amici. Non serve aggiornare GitHub. Verifica da una scheda privata che la vecchia password venga rifiutata e la nuova accettata.
 
-- Sintassi JavaScript verificata con Node.js.
-- Browser Chromium con mock del backend: lettura bloccata alle modifiche, password errata/corretta, sette circoli, 23 orari, creazione, quattro giocatori, modifica, XSS testuale, rimozione, eliminazione partita vuota, blocco manuale, cambio password, richieste RPC con password, layout mobile/desktop e nuova scheda bloccata.
-- Hash bcrypt generato e verificato localmente con libcrypt.
-- Migrazione SQL revisionata rispetto alla versione 1; non eseguita sul database reale o su un PostgreSQL locale. La verifica dei permessi è integrata nella migrazione; test di integrazione e Realtime da effettuare in produzione con una partita di prova.
+### D. Sicurezza e manutenzione
 
-Nessun servizio aggiuntivo, nessun account per gli amici, nessun costo aggiuntivo previsto rispetto ai piani gratuiti già in uso.
+- Il repository deve restare pubblico per GitHub Pages gratuito. Il controllo password avviene sul database, non nel frontend.
+- Non caricare mai password reali, hash, secret key, service role key o script di migrazione sul repository pubblico. Il Project URL e la Publishable Key sono invece pubblicabili.
+- Non rieseguire la migrazione v2 per cambiare password: ripristinerebbe quella iniziale. Non rieseguire la v1: ripristinerebbe API di scrittura non protette.
+- La password condivisa non identifica i singoli utenti e non ha un limite dedicato ai tentativi. I nomi e le partite sono visibili pubblicamente.
+- Per verificare la pubblicazione: [GitHub Actions](https://github.com/elymania/Padel4Fun/actions) · [Settings → Pages](https://github.com/elymania/Padel4Fun/settings/pages).
